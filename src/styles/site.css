@@ -1855,7 +1855,7 @@ body.ui-light {
   --shadow-soft: 0 10px 28px rgba(21, 25, 34, 0.09);
   --shadow-card: 0 22px 48px rgba(21, 25, 34, 0.12);
   --button-primary-surface: #151922;
-  --button-primary-surface-hover: #242b38;
+  --button-primary-surface-hover: #c4442b;
   --button-secondary-surface: #ffffff;
   --button-secondary-surface-hover: #f7f7f2;
   --button-secondary-border: rgba(20, 25, 34, 0.18);
@@ -2006,12 +2006,6 @@ body.ui-light .dark-button {
   border-color: var(--button-primary-surface);
   color: #ffffff;
   box-shadow: none;
-}
-
-body.ui-light .subhead-resume:hover,
-body.ui-light .dark-button:hover {
-  background: var(--button-primary-surface-hover);
-  box-shadow: 0 10px 24px rgba(21, 25, 34, 0.2);
 }
 
 body.ui-light .subhead-contact,
@@ -2719,13 +2713,6 @@ body.ui-light .dark-button {
   border-color: #ff6a2a;
   color: #07080b;
   box-shadow: 0 14px 34px rgba(255, 106, 42, 0.2);
-}
-
-body.ui-light .subhead-resume:hover,
-body.ui-light .dark-button:hover {
-  background: #ff8f4e;
-  border-color: #ff8f4e;
-  box-shadow: 0 18px 42px rgba(255, 106, 42, 0.28);
 }
 
 body.ui-light .subhead-contact,
@@ -3878,14 +3865,6 @@ body.ui-light .dark-button {
   box-shadow: 0 12px 30px rgba(17, 17, 17, 0.18);
 }
 
-body.ui-light .subhead-resume:hover,
-body.ui-light .dark-button:hover {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #ffffff;
-  box-shadow: 0 16px 36px rgba(255, 90, 31, 0.22);
-}
-
 body.ui-light .subhead-contact,
 body.ui-light .light-button {
   color: #151513;
@@ -4526,8 +4505,8 @@ body.ui-light .horizontal-tabs a::after {
 }
 
 body.ui-light .horizontal-tabs a:hover {
-  color: #11110f;
-  background: var(--brand);
+  color: #fffaf2;
+  background: var(--button-primary-surface-hover);
 }
 
 body.ui-light .header-container {
@@ -4658,9 +4637,10 @@ body.ui-light .dark-button {
 
 body.ui-light .subhead-resume:hover,
 body.ui-light .dark-button:hover {
-  color: #11110f;
-  background: var(--brand);
-  border-color: var(--brand);
+  color: #fffaf2;
+  background: var(--button-primary-surface-hover);
+  border-color: var(--button-primary-surface-hover);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--button-primary-surface-hover) 18%, transparent);
 }
 
 body.ui-light .subhead-contact,
