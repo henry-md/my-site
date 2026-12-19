@@ -1,7 +1,6 @@
 :root {
   --liquid-glass-opacity: 1;
   --hero-flyby-duration: 8.8s;
-  --hero-flyer-scroll-drop: 0px;
   --liquid-glass-alpha-02: 0.02;
   --liquid-glass-alpha-04: 0.04;
   --liquid-glass-alpha-05: 0.05;
@@ -3365,21 +3364,29 @@ body.ui-light .header-container {
   left: 0;
   z-index: 1;
   width: clamp(70px, 6.3vw, 112px);
-  transform: translate3d(-260px, var(--hero-flyer-scroll-drop), 0);
+  transform: translateX(-260px);
   animation: hero-flying-me-travel var(--hero-flyby-duration) linear infinite;
   opacity: 0.82;
   pointer-events: auto;
   will-change: transform;
 }
 
-.hero-flying-me-photo-wrap {
-  width: 100%;
-  filter:
-    drop-shadow(0 10px 14px rgba(17, 17, 14, 0.2))
-    contrast(1.12)
-    saturate(1.12);
-  transform: translateZ(0);
-  will-change: filter;
+.hero-flying-me::before,
+.hero-flying-me-photo {
+  animation: hero-flying-me-spin 1.05s linear infinite;
+  will-change: transform;
+}
+
+/* The pre-blurred shadow has twice the canvas size and spins 10px below the photo. */
+.hero-flying-me::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  translate: 0 10px;
+  z-index: -1;
+  background: url('../assets/headshot-flyer-shadow.webp') center / contain no-repeat;
+  transform-origin: 50.5% 51.5%;
+  pointer-events: none;
 }
 
 .hero-flying-me-photo {
@@ -3387,9 +3394,6 @@ body.ui-light .header-container {
   width: 100%;
   height: auto;
   transform-origin: 51% 53%;
-  animation: hero-flying-me-spin 1.05s linear infinite;
-  backface-visibility: hidden;
-  will-change: transform;
 }
 
 .hero-flying-me-callout {
@@ -3424,16 +3428,15 @@ body.ui-light .header-container {
   stroke-width: 4.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.78));
 }
 
 @keyframes hero-flying-me-travel {
   from {
-    transform: translate3d(-260px, var(--hero-flyer-scroll-drop), 0);
+    transform: translateX(-260px);
   }
 
   to {
-    transform: translate3d(calc(100vw + 220px), var(--hero-flyer-scroll-drop), 0);
+    transform: translateX(calc(100vw + 220px));
   }
 }
 
@@ -5525,8 +5528,10 @@ body.ui-light .hero-wordmark-vincent {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-flying-me,
+  .hero-flying-me::before,
   .hero-flying-me-photo {
     animation: none;
+    will-change: auto;
   }
 
   .hero-flying-me {

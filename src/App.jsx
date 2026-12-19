@@ -467,6 +467,9 @@ function App() {
     };
     let hoverPollTimeoutId = 0;
     let isFlyingMeHovered = false;
+    const flyer = flyingMeRef.current;
+    const photo = flyer?.querySelector('.hero-flying-me-photo');
+    const callout = flyer?.querySelector('.hero-flying-me-callout');
     const heroVideoCards = Array.from(document.querySelectorAll('.hero-video-card'));
 
     const containsPoint = (element) => {
@@ -489,17 +492,11 @@ function App() {
       }
 
       isFlyingMeHovered = nextIsHovered;
-      const flyer = flyingMeRef.current;
-      if (flyer) {
-        flyer.classList.toggle('is-pointer-hovered', nextIsHovered);
-      }
+      flyer?.classList.toggle('is-pointer-hovered', nextIsHovered);
       easeFlyingMePlaybackRate(nextIsHovered ? 0 : 1);
     };
 
     const updateAnimatedHoverTargets = () => {
-      const flyer = flyingMeRef.current;
-      const photo = flyer?.querySelector('.hero-flying-me-photo');
-      const callout = flyer?.querySelector('.hero-flying-me-callout');
       const nextIsFlyingMeHovered = pointer.active && (
         containsPoint(flyer)
         || containsPoint(photo)
@@ -600,21 +597,16 @@ function App() {
       return undefined;
     }
 
-    const rootStyle = document.documentElement.style;
+    const flyer = flyingMeRef.current;
+    if (!flyer) return undefined;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frameId = 0;
 
     const updateFlyerDrop = () => {
       frameId = 0;
 
-      if (motionQuery.matches) {
-        rootStyle.setProperty('--hero-flyer-scroll-drop', '0px');
-        return;
-      }
-
-      const dropProgress = Math.max(0, Math.min(1, (window.scrollY - 24) / 220));
-      const dropPx = dropProgress * 56;
-      rootStyle.setProperty('--hero-flyer-scroll-drop', `${dropPx.toFixed(2)}px`);
+      const dropProgress = motionQuery.matches ? 0 : Math.max(0, Math.min(1, (window.scrollY - 24) / 220));
+      flyer.style.translate = `0 ${(dropProgress * 56).toFixed(2)}px`;
     };
 
     const requestFlyerDropUpdate = () => {
@@ -638,7 +630,7 @@ function App() {
       window.removeEventListener('scroll', requestFlyerDropUpdate);
       window.removeEventListener('resize', requestFlyerDropUpdate);
       motionQuery.removeEventListener('change', requestFlyerDropUpdate);
-      rootStyle.removeProperty('--hero-flyer-scroll-drop');
+      flyer.style.removeProperty('translate');
     };
   }, []);
 
@@ -809,20 +801,20 @@ function App() {
               ref={flyingMeRef}
               className="hero-flying-me"
             >
-              <div className="hero-flying-me-photo-wrap">
-                <img
-                  className="hero-flying-me-photo"
-                  src={HeadshotFlyerLite}
-                  alt=""
-                  draggable={false}
-                />
-              </div>
+              <img
+                className="hero-flying-me-photo"
+                src={HeadshotFlyerLite}
+                alt=""
+                draggable={false}
+              />
               <div className="hero-flying-me-callout">
                 <span>Me</span>
                 <svg viewBox="0 0 92 34" focusable="false">
-                  <path d="M88 16C70 4 45 4 18 16" />
-                  <path d="M18 16l14-10" />
-                  <path d="M18 16l14 11" />
+                  <defs>
+                    <path id="flyer-arrow" d="M88 16C70 4 45 4 18 16 M18 16l14-10 M18 16l14 11" />
+                  </defs>
+                  <use href="#flyer-arrow" y="2" stroke="white" opacity="0.78" />
+                  <use href="#flyer-arrow" />
                 </svg>
               </div>
             </div>
