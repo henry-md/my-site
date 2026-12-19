@@ -6113,6 +6113,11 @@ body.ui-light .featured-video.featured-media-vincent {
   object-position: center top;
 }
 
+body.ui-light .featured-video.featured-media-finmark {
+  object-fit: cover;
+  object-position: center top;
+}
+
 body.ui-light .featured-media-wrap.featured-media-vincent {
   border-color: transparent;
   background: #ffffff;

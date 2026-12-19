@@ -32,6 +32,7 @@ import CheckItOutPoster from './assets/checkitout-poster.png';
 import ChessHelperPoster from './assets/chess-helper-poster.png';
 import IntentionSetterPoster from './assets/intention-setter-poster.png';
 import RayTracerPoster from './assets/ray-tracer-poster.png';
+import FinmarkPoster from './assets/finmark-partners-poster.jpg';
 
 import Resume from './assets/HenryDeutschResume.pdf';
 import FancyHeadshot from './assets/headshot_fancy_small.png';
@@ -172,6 +173,21 @@ const FEATURED_PROJECTS = [
       callToAction: 'View Site',
       callToActionLink: 'https://www.vincentdunn.com',
       mediaClassName: 'featured-media-vincent',
+    },
+  },
+  {
+    id: 'finmark',
+    category: 'freelance',
+    card: {
+      poster: FinmarkPoster,
+      alt: 'FinMark Partners homepage with its financial district skyline',
+      title: 'FinMark Partners Website',
+      description: 'Built a Next.js website for a design and marketing agency serving financial services. Created responsive case-study pages, interactive galleries, custom scroll animations, and a contact form with server-side email delivery.',
+      eyebrow: 'Freelance / Agency website',
+      tags: ['Next.js', 'TypeScript', 'Responsive design', 'Resend'],
+      callToAction: 'View Site',
+      callToActionLink: 'https://www.finmarkpartners.com/',
+      mediaClassName: 'featured-media-finmark',
     },
   },
   {
