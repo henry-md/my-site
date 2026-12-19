@@ -5997,10 +5997,76 @@ body.ui-light .section h2::before {
 
 .projects-intro {
   max-width: 100%;
-  margin: -0.35rem 0 clamp(1.2rem, 2.4vw, 1.7rem);
+  margin: -0.35rem 0 0.9rem;
   color: rgba(74, 70, 64, 0.9);
   font-size: clamp(0.94rem, 1.08vw, 1.02rem);
   line-height: 1.58;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-button);
+  color: var(--text-strong);
+  font-size: 0.86rem;
+  font-weight: 750;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.project-filter:hover:not(:disabled) {
+  border-color: var(--text-strong);
+  background: var(--surface-button-hover);
+}
+
+.project-filter[aria-pressed='true'] {
+  border-color: var(--text-strong);
+  background: var(--text-strong);
+  color: var(--surface);
+}
+
+.project-filter[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--text-body);
+}
+
+.project-filter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-filter:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.project-filter-check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.project-filter[aria-pressed='true'] .project-filter-check {
+  opacity: 1;
 }
 
 body.ui-light .featured-project,
