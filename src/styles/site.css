@@ -1,7 +1,6 @@
 :root {
   --liquid-glass-opacity: 1;
   --hero-flyby-duration: 8.8s;
-  --hero-flyer-scroll-drop: 0px;
   --liquid-glass-alpha-02: 0.02;
   --liquid-glass-alpha-04: 0.04;
   --liquid-glass-alpha-05: 0.05;
@@ -1856,7 +1855,7 @@ body.ui-light {
   --shadow-soft: 0 10px 28px rgba(21, 25, 34, 0.09);
   --shadow-card: 0 22px 48px rgba(21, 25, 34, 0.12);
   --button-primary-surface: #151922;
-  --button-primary-surface-hover: #242b38;
+  --button-primary-surface-hover: #c4442b;
   --button-secondary-surface: #ffffff;
   --button-secondary-surface-hover: #f7f7f2;
   --button-secondary-border: rgba(20, 25, 34, 0.18);
@@ -2007,12 +2006,6 @@ body.ui-light .dark-button {
   border-color: var(--button-primary-surface);
   color: #ffffff;
   box-shadow: none;
-}
-
-body.ui-light .subhead-resume:hover,
-body.ui-light .dark-button:hover {
-  background: var(--button-primary-surface-hover);
-  box-shadow: 0 10px 24px rgba(21, 25, 34, 0.2);
 }
 
 body.ui-light .subhead-contact,
@@ -2722,13 +2715,6 @@ body.ui-light .dark-button {
   box-shadow: 0 14px 34px rgba(255, 106, 42, 0.2);
 }
 
-body.ui-light .subhead-resume:hover,
-body.ui-light .dark-button:hover {
-  background: #ff8f4e;
-  border-color: #ff8f4e;
-  box-shadow: 0 18px 42px rgba(255, 106, 42, 0.28);
-}
-
 body.ui-light .subhead-contact,
 body.ui-light .light-button {
   background: rgba(255, 255, 255, 0.06);
@@ -3365,21 +3351,29 @@ body.ui-light .header-container {
   left: 0;
   z-index: 1;
   width: clamp(70px, 6.3vw, 112px);
-  transform: translate3d(-260px, var(--hero-flyer-scroll-drop), 0);
+  transform: translateX(-260px);
   animation: hero-flying-me-travel var(--hero-flyby-duration) linear infinite;
   opacity: 0.82;
   pointer-events: auto;
   will-change: transform;
 }
 
-.hero-flying-me-photo-wrap {
-  width: 100%;
-  filter:
-    drop-shadow(0 10px 14px rgba(17, 17, 14, 0.2))
-    contrast(1.12)
-    saturate(1.12);
-  transform: translateZ(0);
-  will-change: filter;
+.hero-flying-me::before,
+.hero-flying-me-photo {
+  animation: hero-flying-me-spin 1.05s linear infinite;
+  will-change: transform;
+}
+
+/* The pre-blurred shadow has twice the canvas size and spins 10px below the photo. */
+.hero-flying-me::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  translate: 0 10px;
+  z-index: -1;
+  background: url('../assets/headshot-flyer-shadow.webp') center / contain no-repeat;
+  transform-origin: 50.5% 51.5%;
+  pointer-events: none;
 }
 
 .hero-flying-me-photo {
@@ -3387,9 +3381,6 @@ body.ui-light .header-container {
   width: 100%;
   height: auto;
   transform-origin: 51% 53%;
-  animation: hero-flying-me-spin 1.05s linear infinite;
-  backface-visibility: hidden;
-  will-change: transform;
 }
 
 .hero-flying-me-callout {
@@ -3424,16 +3415,15 @@ body.ui-light .header-container {
   stroke-width: 4.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.78));
 }
 
 @keyframes hero-flying-me-travel {
   from {
-    transform: translate3d(-260px, var(--hero-flyer-scroll-drop), 0);
+    transform: translateX(-260px);
   }
 
   to {
-    transform: translate3d(calc(100vw + 220px), var(--hero-flyer-scroll-drop), 0);
+    transform: translateX(calc(100vw + 220px));
   }
 }
 
@@ -3873,14 +3863,6 @@ body.ui-light .dark-button {
   background: #111111;
   border-color: #111111;
   box-shadow: 0 12px 30px rgba(17, 17, 17, 0.18);
-}
-
-body.ui-light .subhead-resume:hover,
-body.ui-light .dark-button:hover {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #ffffff;
-  box-shadow: 0 16px 36px rgba(255, 90, 31, 0.22);
 }
 
 body.ui-light .subhead-contact,
@@ -4523,8 +4505,8 @@ body.ui-light .horizontal-tabs a::after {
 }
 
 body.ui-light .horizontal-tabs a:hover {
-  color: #11110f;
-  background: var(--brand);
+  color: #fffaf2;
+  background: var(--button-primary-surface-hover);
 }
 
 body.ui-light .header-container {
@@ -4655,9 +4637,10 @@ body.ui-light .dark-button {
 
 body.ui-light .subhead-resume:hover,
 body.ui-light .dark-button:hover {
-  color: #11110f;
-  background: var(--brand);
-  border-color: var(--brand);
+  color: #fffaf2;
+  background: var(--button-primary-surface-hover);
+  border-color: var(--button-primary-surface-hover);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--button-primary-surface-hover) 18%, transparent);
 }
 
 body.ui-light .subhead-contact,
@@ -5525,8 +5508,10 @@ body.ui-light .hero-wordmark-vincent {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-flying-me,
+  .hero-flying-me::before,
   .hero-flying-me-photo {
     animation: none;
+    will-change: auto;
   }
 
   .hero-flying-me {
@@ -5997,10 +5982,76 @@ body.ui-light .section h2::before {
 
 .projects-intro {
   max-width: 100%;
-  margin: -0.35rem 0 clamp(1.2rem, 2.4vw, 1.7rem);
+  margin: -0.35rem 0 0.9rem;
   color: rgba(74, 70, 64, 0.9);
   font-size: clamp(0.94rem, 1.08vw, 1.02rem);
   line-height: 1.58;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-button);
+  color: var(--text-strong);
+  font-size: 0.86rem;
+  font-weight: 750;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.project-filter:hover:not(:disabled) {
+  border-color: var(--text-strong);
+  background: var(--surface-button-hover);
+}
+
+.project-filter[aria-pressed='true'] {
+  border-color: var(--text-strong);
+  background: var(--text-strong);
+  color: var(--surface);
+}
+
+.project-filter[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--text-body);
+}
+
+.project-filter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-filter:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.project-filter-check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.project-filter[aria-pressed='true'] .project-filter-check {
+  opacity: 1;
 }
 
 body.ui-light .featured-project,
@@ -6043,6 +6094,11 @@ body.ui-light .projects .fade-in-section:first-of-type .featured-video {
 }
 
 body.ui-light .featured-video.featured-media-vincent {
+  object-fit: cover;
+  object-position: center top;
+}
+
+body.ui-light .featured-video.featured-media-finmark {
   object-fit: cover;
   object-position: center top;
 }

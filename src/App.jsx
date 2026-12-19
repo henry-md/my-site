@@ -32,6 +32,7 @@ import CheckItOutPoster from './assets/checkitout-poster.png';
 import ChessHelperPoster from './assets/chess-helper-poster.png';
 import IntentionSetterPoster from './assets/intention-setter-poster.png';
 import RayTracerPoster from './assets/ray-tracer-poster.png';
+import FinmarkPoster from './assets/finmark-partners-poster.jpg';
 
 import Resume from './assets/HenryDeutschResume.pdf';
 import FancyHeadshot from './assets/headshot_fancy_small.png';
@@ -103,6 +104,109 @@ const PROJECT_VIDEO_SOURCES = {
     ],
   },
 };
+const PROJECT_TYPES = [
+  { id: 'freelance', label: 'Freelance' },
+  { id: 'hobby', label: 'Hobby projects' },
+];
+const FEATURED_PROJECTS = [
+  {
+    id: 'chess',
+    category: 'hobby',
+    card: {
+      sources: PROJECT_VIDEO_SOURCES.chess.heavy,
+      poster: ChessHelperPoster,
+      alt: 'Chess Helper project demo',
+      title: 'ChessHelper: An Interactive Way to Practice Chess Theory',
+      description: 'Full stack web app for practicing chess opening theory. Users can sign in, save projects, and go through an interactive tutorial. Features move validation, progress tracking, and configurable practice settings like playing as either color. Built node/tree based PGN parsing logic.',
+      eyebrow: 'Case study 01 / Product engineering',
+      tags: ['React', 'Node', 'Chess logic', 'Product UX'],
+      callToAction: 'View Project',
+      callToActionLink: 'https://chess-helper-frontend-production.up.railway.app/',
+      secondCallToAction: 'View GitHub',
+      secondCallToActionLink: 'https://github.com/henry-md/chess-helper',
+    },
+  },
+  {
+    id: 'intention',
+    category: 'hobby',
+    card: {
+      sources: PROJECT_VIDEO_SOURCES.intention.heavy,
+      poster: IntentionSetterPoster,
+      alt: 'Intention Setter project',
+      title: 'Intention Setter: Set Limits On Chrome Websites',
+      description: 'Chrome extension to help set and track limits across websites to avoid doomscrolling. Manifest V3 architecture with a service worker tracking active timers, content scripts monitoring page visibility, and real-time Firebase sync to persist usage data and rules across devices. Users can view analytics on a Next.js dashboard to visualize browsing patterns.',
+      eyebrow: 'Chrome extension / Behavior design',
+      tags: ['Chrome API', 'Next.js', 'Analytics', 'Firebase'],
+      callToAction: 'View My Usage',
+      callToActionLink: 'https://intention-setting-production.up.railway.app/henrymdeutsch',
+      secondCallToAction: 'View GitHub',
+      secondCallToActionLink: 'https://github.com/henry-md/intention-setting',
+      thirdCallToAction: 'Chrome Web Store',
+      thirdCallToActionLink: 'https://chromewebstore.google.com/detail/intention-setting/fnemliooiheogciefhmbiknheoeflaal?authuser=0&hl=en',
+    },
+  },
+  {
+    id: 'ray-tracer',
+    category: 'hobby',
+    card: {
+      poster: RayTracerPoster,
+      alt: 'Ray Tracer project',
+      title: 'Ray Tracer in C++',
+      description: 'Built ray tracing engine with C++, OpenGL, and multithreading, achieving a 2.5x speedup over the single-thread approach. Engineered a 3D rendering pipeline with GLSL shaders and computational geometry intersection algorithms. Developed Phong illumination with quaternion camera controls, bilinear texture mapping, and ray shadow systems.',
+      eyebrow: 'Systems / Graphics',
+      tags: ['OpenGL', 'GLSL', 'Multithreading', 'Geometry'],
+      callToAction: 'View GitHub',
+      callToActionLink: 'https://github.com/henry-md/ray-tracer',
+    },
+  },
+  {
+    id: 'vincent',
+    category: 'freelance',
+    card: {
+      sources: PROJECT_VIDEO_SOURCES.vincent.heavy,
+      poster: VincentPoster,
+      alt: 'Vincent Dunn website demo',
+      title: "Vincent Dunn's Website",
+      description: 'Improved SEO, increasing traffic from under 100 to over 3.6K visits per month and book royalties from $8K to roughly $24K YoY. Used a custom Java-based PDF parser to extract structured content from 200+ pages and generate HTML and CSS layouts.',
+      eyebrow: 'SEO rebuild / Revenue impact',
+      tags: ['SEO', 'Java parser', 'Static content', 'UX rewrite'],
+      callToAction: 'View Site',
+      callToActionLink: 'https://www.vincentdunn.com',
+      mediaClassName: 'featured-media-vincent',
+    },
+  },
+  {
+    id: 'finmark',
+    category: 'freelance',
+    card: {
+      poster: FinmarkPoster,
+      alt: 'FinMark Partners homepage with its financial district skyline',
+      title: 'FinMark Partners Website',
+      description: 'Built a Next.js website for a design and marketing agency serving financial services. Created responsive case-study pages, interactive galleries, custom scroll animations, and a contact form with server-side email delivery.',
+      eyebrow: 'Freelance / Agency website',
+      tags: ['Next.js', 'TypeScript', 'Responsive design', 'Resend'],
+      callToAction: 'View Site',
+      callToActionLink: 'https://www.finmarkpartners.com/',
+      mediaClassName: 'featured-media-finmark',
+    },
+  },
+  {
+    id: 'checkout',
+    category: 'hobby',
+    card: {
+      sources: PROJECT_VIDEO_SOURCES.checkout.heavy,
+      poster: CheckItOutPoster,
+      alt: 'Check It Out project demo',
+      title: 'CheckItOut: Computer Vision Powered Solution to Checkout',
+      description: 'Built a physical checkout counter with an integrated scale, overhead camera, and processing unit for automatic detection and classification of grocery items. Developed a lightweight classifier and detector using MobileNetV2 with robust real-world accuracy.',
+      eyebrow: 'Computer vision / Hardware prototype',
+      tags: ['MobileNetV2', 'Hardware', 'Classification', 'Prototype'],
+      callToAction: 'View Devpost',
+      callToActionLink: 'https://devpost.com/software/check-it-out',
+      mediaClassName: 'featured-media-checkitout',
+    },
+  },
+];
 const LIQUID_GLASS_ALPHA_STOPS = [
   0.02, 0.04, 0.05, 0.08, 0.09, 0.1, 0.11, 0.14, 0.16, 0.2,
   0.22, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.36, 0.38, 0.4,
@@ -213,6 +317,7 @@ function App() {
   const flyingMeRateFrameRef = React.useRef(0);
   const [heroVideoReadyIds, setHeroVideoReadyIds] = React.useState([]);
   const [featuredVideosCanPreload, setFeaturedVideosCanPreload] = React.useState(false);
+  const [selectedProjectTypes, setSelectedProjectTypes] = React.useState(() => PROJECT_TYPES.map(({ id }) => id));
 
   const [themeId, setThemeId] = React.useState(() => {
     if (typeof window === 'undefined') {
@@ -238,6 +343,16 @@ function App() {
   const creepyEyeBackgroundEnabled = selectedTheme.canvasType === 'creepy-eye';
   const birdsBackgroundEnabled = selectedTheme.canvasType === 'birds';
   const featuredVideoPreload = featuredVideosCanPreload ? 'auto' : 'none';
+  const visibleProjects = FEATURED_PROJECTS.filter(({ category }) => selectedProjectTypes.includes(category));
+
+  const toggleProjectType = (projectType) => {
+    setSelectedProjectTypes((currentTypes) => {
+      if (currentTypes.includes(projectType)) {
+        return currentTypes.length > 1 ? currentTypes.filter((type) => type !== projectType) : currentTypes;
+      }
+      return [...currentTypes, projectType];
+    });
+  };
 
   const markHeroVideoReady = React.useCallback((videoId) => {
     setHeroVideoReadyIds((currentIds) => (
@@ -352,6 +467,9 @@ function App() {
     };
     let hoverPollTimeoutId = 0;
     let isFlyingMeHovered = false;
+    const flyer = flyingMeRef.current;
+    const photo = flyer?.querySelector('.hero-flying-me-photo');
+    const callout = flyer?.querySelector('.hero-flying-me-callout');
     const heroVideoCards = Array.from(document.querySelectorAll('.hero-video-card'));
 
     const containsPoint = (element) => {
@@ -374,17 +492,11 @@ function App() {
       }
 
       isFlyingMeHovered = nextIsHovered;
-      const flyer = flyingMeRef.current;
-      if (flyer) {
-        flyer.classList.toggle('is-pointer-hovered', nextIsHovered);
-      }
+      flyer?.classList.toggle('is-pointer-hovered', nextIsHovered);
       easeFlyingMePlaybackRate(nextIsHovered ? 0 : 1);
     };
 
     const updateAnimatedHoverTargets = () => {
-      const flyer = flyingMeRef.current;
-      const photo = flyer?.querySelector('.hero-flying-me-photo');
-      const callout = flyer?.querySelector('.hero-flying-me-callout');
       const nextIsFlyingMeHovered = pointer.active && (
         containsPoint(flyer)
         || containsPoint(photo)
@@ -485,21 +597,16 @@ function App() {
       return undefined;
     }
 
-    const rootStyle = document.documentElement.style;
+    const flyer = flyingMeRef.current;
+    if (!flyer) return undefined;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frameId = 0;
 
     const updateFlyerDrop = () => {
       frameId = 0;
 
-      if (motionQuery.matches) {
-        rootStyle.setProperty('--hero-flyer-scroll-drop', '0px');
-        return;
-      }
-
-      const dropProgress = Math.max(0, Math.min(1, (window.scrollY - 24) / 220));
-      const dropPx = dropProgress * 56;
-      rootStyle.setProperty('--hero-flyer-scroll-drop', `${dropPx.toFixed(2)}px`);
+      const dropProgress = motionQuery.matches ? 0 : Math.max(0, Math.min(1, (window.scrollY - 24) / 220));
+      flyer.style.translate = `0 ${(dropProgress * 56).toFixed(2)}px`;
     };
 
     const requestFlyerDropUpdate = () => {
@@ -523,7 +630,7 @@ function App() {
       window.removeEventListener('scroll', requestFlyerDropUpdate);
       window.removeEventListener('resize', requestFlyerDropUpdate);
       motionQuery.removeEventListener('change', requestFlyerDropUpdate);
-      rootStyle.removeProperty('--hero-flyer-scroll-drop');
+      flyer.style.removeProperty('translate');
     };
   }, []);
 
@@ -694,20 +801,20 @@ function App() {
               ref={flyingMeRef}
               className="hero-flying-me"
             >
-              <div className="hero-flying-me-photo-wrap">
-                <img
-                  className="hero-flying-me-photo"
-                  src={HeadshotFlyerLite}
-                  alt=""
-                  draggable={false}
-                />
-              </div>
+              <img
+                className="hero-flying-me-photo"
+                src={HeadshotFlyerLite}
+                alt=""
+                draggable={false}
+              />
               <div className="hero-flying-me-callout">
                 <span>Me</span>
                 <svg viewBox="0 0 92 34" focusable="false">
-                  <path d="M88 16C70 4 45 4 18 16" />
-                  <path d="M18 16l14-10" />
-                  <path d="M18 16l14 11" />
+                  <defs>
+                    <path id="flyer-arrow" d="M88 16C70 4 45 4 18 16 M18 16l14-10 M18 16l14 11" />
+                  </defs>
+                  <use href="#flyer-arrow" y="2" stroke="white" opacity="0.78" />
+                  <use href="#flyer-arrow" />
                 </svg>
               </div>
             </div>
@@ -762,91 +869,37 @@ function App() {
         </div>
 
         <div className="projects section" id="featured">
-          <h2>Featured Hobby Projects</h2>
+          <h2>Featured Projects</h2>
           <p className="projects-intro">
-            I enjoy building apps for myself. Most are built to solve a problem I have.
+            A mix of freelance websites and apps I build for myself.
           </p>
-
-          <FadeInSection key="0">
-            <FeaturedProject
-              sources={PROJECT_VIDEO_SOURCES.chess.heavy}
-              preload={featuredVideoPreload}
-              poster={ChessHelperPoster}
-              alt="Chess Helper project demo"
-              title="ChessHelper: An Interactive Way to Practice Chess Theory"
-              description="Full stack web app for practicing chess opening theory. Users can sign in, save projects, and go through an interactive tutorial. Features move validation, progress tracking, and configurable practice settings like playing as either color. Built node/tree based PGN parsing logic."
-              eyebrow="Case study 01 / Product engineering"
-              tags={['React', 'Node', 'Chess logic', 'Product UX']}
-              callToAction="View Project"
-              callToActionLink="https://chess-helper-frontend-production.up.railway.app/"
-              secondCallToAction="View GitHub"
-              secondCallToActionLink="https://github.com/henry-md/chess-helper"
-            />
-          </FadeInSection>
-
-          <FadeInSection key="1">
-            <FeaturedProject
-              sources={PROJECT_VIDEO_SOURCES.intention.heavy}
-              preload={featuredVideoPreload}
-              poster={IntentionSetterPoster}
-              alt="Intention Setter project"
-              title="Intention Setter: Set Limits On Chrome Websites"
-              description="Chrome extension to help set and track limits across websites to avoid doomscrolling. Manifest V3 architecture with a service worker tracking active timers, content scripts monitoring page visibility, and real-time Firebase sync to persist usage data and rules across devices. Users can view analytics on a Next.js dashboard to visualize browsing patterns."
-              eyebrow="Chrome extension / Behavior design"
-              tags={['Chrome API', 'Next.js', 'Analytics', 'Firebase']}
-              callToAction="View My Usage"
-              callToActionLink="https://intention-setting-production.up.railway.app/henrymdeutsch"
-              secondCallToAction="View GitHub"
-              secondCallToActionLink="https://github.com/henry-md/intention-setting"
-              thirdCallToAction="Chrome Web Store"
-              thirdCallToActionLink="https://chromewebstore.google.com/detail/intention-setting/fnemliooiheogciefhmbiknheoeflaal?authuser=0&hl=en"
-            />
-          </FadeInSection>
-
-          <FadeInSection key="4">
-            <FeaturedProject
-              poster={RayTracerPoster}
-              alt="Ray Tracer project"
-              title="Ray Tracer in C++"
-              description="Built ray tracing engine with C++, OpenGL, and multithreading, achieving a 2.5x speedup over the single-thread approach. Engineered a 3D rendering pipeline with GLSL shaders and computational geometry intersection algorithms. Developed Phong illumination with quaternion camera controls, bilinear texture mapping, and ray shadow systems."
-              eyebrow="Systems / Graphics"
-              tags={['OpenGL', 'GLSL', 'Multithreading', 'Geometry']}
-              callToAction="View GitHub"
-              callToActionLink="https://github.com/henry-md/ray-tracer"
-            />
-          </FadeInSection>
-
-          <FadeInSection key="2">
-            <FeaturedProject
-              sources={PROJECT_VIDEO_SOURCES.vincent.heavy}
-              preload={featuredVideoPreload}
-              poster={VincentPoster}
-              alt="Vincent Dunn website demo"
-              title="Vincent Dunn's Website"
-              description="Improved SEO, increasing traffic from under 100 to over 3.6K visits per month and book royalties from $8K to roughly $24K YoY. Used a custom Java-based PDF parser to extract structured content from 200+ pages and generate HTML and CSS layouts."
-              eyebrow="SEO rebuild / Revenue impact"
-              tags={['SEO', 'Java parser', 'Static content', 'UX rewrite']}
-              callToAction="View Site"
-              callToActionLink="https://www.vincentdunn.com"
-              mediaClassName="featured-media-vincent"
-            />
-          </FadeInSection>
-
-          <FadeInSection key="3">
-            <FeaturedProject
-              sources={PROJECT_VIDEO_SOURCES.checkout.heavy}
-              preload={featuredVideoPreload}
-              poster={CheckItOutPoster}
-              alt="Check It Out project demo"
-              title="CheckItOut: Computer Vision Powered Solution to Checkout"
-              description="Built a physical checkout counter with an integrated scale, overhead camera, and processing unit for automatic detection and classification of grocery items. Developed a lightweight classifier and detector using MobileNetV2 with robust real-world accuracy."
-              eyebrow="Computer vision / Hardware prototype"
-              tags={['MobileNetV2', 'Hardware', 'Classification', 'Prototype']}
-              callToAction="View Devpost"
-              callToActionLink="https://devpost.com/software/check-it-out"
-              mediaClassName="featured-media-checkitout"
-            />
-          </FadeInSection>
+          <div className="project-filters" role="group" aria-label="Project types">
+            {PROJECT_TYPES.map(({ id, label }) => {
+              const isSelected = selectedProjectTypes.includes(id);
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className="project-filter"
+                  aria-pressed={isSelected}
+                  disabled={isSelected && selectedProjectTypes.length === 1}
+                  onClick={() => toggleProjectType(id)}
+                >
+                  <svg className="project-filter-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="m3 8 3 3 7-7" />
+                  </svg>
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="project-list">
+            {visibleProjects.map(({ id, card }) => (
+              <FadeInSection key={id}>
+                <FeaturedProject {...card} preload={featuredVideoPreload} />
+              </FadeInSection>
+            ))}
+          </div>
         </div>
 
         <div className="testimonials section" id="testimonials">
